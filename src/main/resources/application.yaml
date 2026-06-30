@@ -15,3 +15,6 @@ spring:
 logging:
   file:
     name: logs/locum-management.log
+jwt:
+  secret: bXlTdXBlclNlY3JldEtleUZvckxvY3VtTWFuYWdlbWVudEFwcGxpY2F0aW9uMjAyNg
+  expiration: 3600000

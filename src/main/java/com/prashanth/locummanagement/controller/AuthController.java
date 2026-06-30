@@ -1,5 +1,7 @@
 package com.prashanth.locummanagement.controller;
 
+import com.prashanth.locummanagement.dto.auth.LoginRequest;
+import com.prashanth.locummanagement.dto.auth.LoginResponse;
 import com.prashanth.locummanagement.dto.auth.RegisterRequest;
 import com.prashanth.locummanagement.dto.auth.RegisterResponse;
 import com.prashanth.locummanagement.service.AuthService;
@@ -23,6 +25,14 @@ public class AuthController {
     public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest registerRequest) {
         RegisterResponse registerResponse = authService.register(registerRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(registerResponse);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(
+                authService.login(request)
+        );
     }
 
 }
