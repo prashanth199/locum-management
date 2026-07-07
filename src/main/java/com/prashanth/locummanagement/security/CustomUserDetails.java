@@ -31,4 +31,8 @@ public class CustomUserDetails implements UserDetails {
     public @NotNull String getUsername() {
         return user.getEmail();
     }
+
+    public User getUser() {
+        return user;
+    }
 }

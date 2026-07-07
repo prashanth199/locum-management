@@ -9,8 +9,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "shifts")
@@ -26,9 +25,8 @@ public class Shift extends BaseEntity {
     private Long id;
     private String shiftName;
     private String shiftDescription;
-    private LocalDate shiftDate;
-    private LocalTime startTime;
-    private LocalTime endTime;
+    private LocalDateTime shiftStartDateTime;
+    private LocalDateTime shiftEndDateTime;
     private BigDecimal shiftHourlyRate;
     @Enumerated(EnumType.STRING)
     private ShiftStatus shiftStatus;
