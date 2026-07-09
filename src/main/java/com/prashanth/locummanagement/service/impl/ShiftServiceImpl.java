@@ -17,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,6 +30,7 @@ public class ShiftServiceImpl implements ShiftService {
     private final FacilityRepository facilityRepository;
 
     @Override
+    @Transactional
     public CreateShiftResponse createShift(CreateShiftRequest createShiftRequest) {
 
         User user = getUserFromSecurityContext();
@@ -72,6 +74,7 @@ public class ShiftServiceImpl implements ShiftService {
     }
 
     @Override
+    @Transactional
     public ShiftResponse updateShift(Long shiftId, UpdateShiftRequest request) {
         User user = getUserFromSecurityContext();
 
@@ -101,6 +104,7 @@ public class ShiftServiceImpl implements ShiftService {
     }
 
     @Override
+    @Transactional
     public void deleteShift(Long id) {
         User user = getUserFromSecurityContext();
         Facility facility = getCurrentFacility(user);

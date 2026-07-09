@@ -1,9 +1,11 @@
 package com.prashanth.locummanagement.controller;
 
+import com.prashanth.locummanagement.dto.application.ApplicationResponse;
 import com.prashanth.locummanagement.dto.shift.CreateShiftRequest;
 import com.prashanth.locummanagement.dto.shift.CreateShiftResponse;
 import com.prashanth.locummanagement.dto.shift.ShiftResponse;
 import com.prashanth.locummanagement.dto.shift.UpdateShiftRequest;
+import com.prashanth.locummanagement.service.ApplicationService;
 import com.prashanth.locummanagement.service.ShiftService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ShiftController {
     private final ShiftService shiftService;
+    private final ApplicationService applicationService;
 
     @PostMapping
     public ResponseEntity<CreateShiftResponse> createShift(@Valid @RequestBody CreateShiftRequest createShiftRequest) {
@@ -42,6 +45,11 @@ public class ShiftController {
     public ResponseEntity<Void> deleteShift(@PathVariable Long id) {
         shiftService.deleteShift(id);
         return ResponseEntity.noContent().build();
+    }
+    
+    @GetMapping("/{shiftId}/applications")
+    public ResponseEntity<List<ApplicationResponse>> getApplicationsByShift(@PathVariable Long shiftId) {
+        return ResponseEntity.ok(applicationService.getApplicationsByShift(shiftId));
     }
 
 

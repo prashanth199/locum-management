@@ -34,7 +34,6 @@ public class Application extends BaseEntity{
     @ManyToOne
     @JoinColumn(name = "shift_id", nullable = false)
     private Shift shift;
-
     @ManyToOne
     @JoinColumn(name = "locum_profile_id", nullable = false)
     private LocumProfile locumProfile;
